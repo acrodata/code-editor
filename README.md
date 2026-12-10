@@ -9,6 +9,7 @@ CodeMirror 6 wrapper for Angular
 
 #### Quick links
 
+[Acrodata](https://acrodata.cloud/) |
 [Documentation](https://github.com/acrodata/code-editor?tab=readme-ov-file#code-editor) |
 [Playground](https://acrodata.github.io/code-editor/)
 
