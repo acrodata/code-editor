@@ -95,7 +95,16 @@ export class CodeEditor implements OnChanges, OnInit, OnDestroy, ControlValueAcc
   /** Whether indent with Tab key. */
   @Input({ transform: booleanAttribute }) indentWithTab = false;
 
-  /** Should be a string consisting either entirely of the same whitespace character. */
+  /**
+   * The size of indent (number of spaces). Only used if indentUnit is not set.
+   * Negative values are treated as 0. Non-integer values are floored.
+   */
+  @Input() indentSize = 2;
+
+  /**
+   * Should be a string consisting either entirely of the same whitespace character.
+   * Takes precedence over indentSize.
+   */
   @Input() indentUnit = '';
 
   /** Whether the editor wraps lines. */
@@ -211,8 +220,8 @@ export class CodeEditor implements OnChanges, OnInit, OnDestroy, ControlValueAcc
     if (changes['indentWithTab']) {
       this.setIndentWithTab(this.indentWithTab);
     }
-    if (changes['indentUnit']) {
-      this.setIndentUnit(this.indentUnit);
+    if (changes['indentUnit'] || changes['indentSize']) {
+      this.setIndentUnit(this.indentUnit || ' '.repeat(Math.max(0, Math.floor(this.indentSize))));
     }
     if (changes['lineWrapping']) {
       this.setLineWrapping(this.lineWrapping);
@@ -258,7 +267,7 @@ export class CodeEditor implements OnChanges, OnInit, OnDestroy, ControlValueAcc
     this.setTheme(this.theme);
     this.setPlaceholder(this.placeholder);
     this.setIndentWithTab(this.indentWithTab);
-    this.setIndentUnit(this.indentUnit);
+    this.setIndentUnit(this.indentUnit || ' '.repeat(Math.max(0, Math.floor(this.indentSize))));
     this.setLineWrapping(this.lineWrapping);
     this.setHighlightWhitespace(this.highlightWhitespace);
     this.setLanguage(this.language);
