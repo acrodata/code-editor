@@ -46,6 +46,53 @@ export class YourAppComponent {
 }
 ```
 
+#### Syntax highlighting for specific languages
+
+CodeMirror's language support is separate from the editor. Install the language packages that your application needs:
+
+```bash
+npm install @codemirror/language @codemirror/lang-javascript @codemirror/lang-html
+```
+
+Provide a `LanguageDescription` for each language via `[languages]` and select one by its name via `[language]`. The example below starts with JavaScript and lets you switch between JavaScript and HTML without recreating the editor.
+
+```ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CodeEditor } from '@acrodata/code-editor';
+import { LanguageDescription } from '@codemirror/language';
+import { javascript } from '@codemirror/lang-javascript';
+import { html } from '@codemirror/lang-html';
+
+@Component({
+  selector: 'your-app',
+  standalone: true,
+  imports: [FormsModule, CodeEditor],
+  template: `
+    <label>
+      Language
+      <select [(ngModel)]="language">
+        <option value="JavaScript">JavaScript</option>
+        <option value="HTML">HTML</option>
+      </select>
+    </label>
+    <code-editor [(ngModel)]="value" [languages]="languages" [language]="language" />
+  `,
+})
+export class YourAppComponent {
+  value = 'console.log("Hello world")';
+  language = 'JavaScript';
+  languages = [
+    LanguageDescription.of({ name: 'JavaScript', support: javascript() }),
+    LanguageDescription.of({ name: 'HTML', support: html() }),
+  ];
+}
+```
+
+Setting `language` to an empty string or `plaintext` removes the language-specific extensions. Switching the language changes syntax support, not the editor's text.
+
+If you want CodeMirror's broader language catalogue instead, install `@codemirror/language-data`, import `{ languages }` from it, and pass that array to `[languages]` instead of listing individual descriptions. This is the approach used by the playground.
+
 ### Diff Editor
 
 ```ts
